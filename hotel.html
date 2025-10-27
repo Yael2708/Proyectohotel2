@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Hotel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+        }
+        header {
+            background: #5e5e5e;
+            color: white;
+            padding-top: 30px;
+            min-height: 70px;
+            border-bottom: 3px solid #e8491d;
+        }
+        header a {
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 16px;
+        }
+        header ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            overflow: hidden;
+        }
+        header li {
+            float: left;
+            display: inline;
+            padding: 0 20px 0 20px;
+        }
+        header #branding {
+            float: left;
+            display: flex;
+            align-items: center;
+        }
+        header #branding h1 {
+            margin: 0;
+            margin-left: 10px; /* Espacio entre el logo y el nombre */
+        }
+        header nav {
+            float: right;
+            margin-top: 10px;
+        }
+        header .highlight, header .current a {
+            color: #e8491d;
+            font-weight: bold;
+        }
+        .main-image {
+            width: 100%;
+            padding: 20px;
+        }
+        .main-image img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px;
+            background-color: #fff;
+        }
+        #description {
+            padding: 15px;
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+        }
+        #information {
+            padding: 15px;
+            background-color: #f9f9f9;
+        }
+        footer {
+            padding: 20px;
+            margin-top: 20px;
+            color: #ffffff;
+            background-color: #e8491d;
+            text-align: center;
+        }
+
+        /* Estilos del carrusel */
+        .carousel-container {
+            width: 600px;
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+            margin: 20px auto; /* Centrar el carrusel */
+        }
+
+        .carousel-slide {
+            display: flex;
+            width: 300%; /* Ajustar según el número de imágenes */
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide img {
+            width: calc(100% / 3); /* Ajustar según el número de imágenes */
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #prevBtn, #nextBtn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: rgb(255, 255, 255);
+            border: none;
+        }
+
+        #prevBtn {
+            left: 10px;
+        }
+
+        #nextBtn {
+            right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div id="branding">
+                <img src="logos.jpg" alt="Logo del Hotel" style="max-width: 75px; vertical-align: middle;">
+                <h1><span class="highlight">Hotel</span> Paraíso Escondido
+                </h1>
+            </div>
+            <nav>
+                <ul>
+                    <li class="current"><a href="#">Inicio</a></li>
+                    <li><a href="#">Servicios</a></li>
+                    <li><a href="#">Galería</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Carrusel de Imágenes -->
+    <section id="galeria">
+        <div class="container">
+            <h3>Galería de Imágenes</h3>
+            <div class="carousel-container">
+                <div class="carousel-slide">
+                    <img src="imagen1.jpg" alt="Imagen 1">
+                    <img src="imagen2.jpg" alt="Imagen 2">
+                    <img src="imagen3.jpg" alt="Imagen 3">
+                </div>
+                <button id="prevBtn">Anterior</button>
+                <button id="nextBtn">Siguiente</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="description">
+        <div class="container">
+            <h3>Descripción del Hotel</h3>
+            <p>"Bienvenido al Hotel Paraíso Escondido, un refugio de tranquilidad en el corazón de Cintalapa, Chiapas. Disfrute de nuestras cómodas habitaciones, la deliciosa cocina local y la belleza natural que nos rodea. ¡Su escapada perfecta le espera!"
+            </p>
+        </div>
+    </section>
+
+    <section id="information">
+        <div class="container">
+            <h3>Información del Hotel</h3>
+            <p>
+                Dirección:  Calle Central #123, Cintalapa, Chiapas, México
+                <br>
+                Teléfono: +52 919 123 4567<br>
+                Email:  info@hotelparaisoescondido.com 
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Hotel Paraíso Escondido, Copyright &copy; 2025</p>
+    </footer>
+
+    <script>
+        const carouselSlide = document.querySelector('.carousel-slide');
+        const carouselImages = document.querySelectorAll('.carousel-slide img');
+        const prevBtn = document.querySelector('#prevBtn');
+        const nextBtn = document.querySelector('#nextBtn');
+
+        let counter = 1;
+        const size = carouselImages[0].clientWidth;
+
+        carouselSlide.style.transform = 'translateX(' + (-size * counter) + 'px)';
+
+        // Botón Siguiente
+        nextBtn.addEventListener('click', () => {
+            if (counter >= carouselImages.length - 1) return;
+            carouselSlide.style.transition = 'transform 0.5s ease-in-out';
+            counter++;
+            carouselSlide.style.transform = 'translateX(' + (-size * counter) + 'px)';
+        });
+
+        // Botón Anterior
+        prevBtn.addEventListener('click', () => {
+            if (counter <= 0) return;
+            carouselSlide.style.transition = 'transform 0.5s ease-in-out';
+            counter--;
+            carouselSlide.style.transform = 'translateX(' + (-size * counter) + 'px)';
+        });
+
+        carouselSlide.addEventListener('transitionend', () => {
+            if (carouselImages[counter].id === 'lastClone') {
+                carouselSlide.style.transition = 'none';
+                counter = carouselImages.length - 2;
+                carouselSlide.style.transform = 'translateX(' + (-size * counter) + 'px)';
+            }
+            if (carouselImages[counter].id === 'firstClone') {
+                carouselSlide.style.transition = 'none';
+                counter = carouselImages.length - counter;
+                carouselSlide.style.transform = 'translateX(' + (-size * counter) + 'px)';
+            }
+        });
+    </script>
+
+</body>
+</html>
